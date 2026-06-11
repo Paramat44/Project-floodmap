@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ศูนย์อพยพน้ำท่วม</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <link rel="stylesheet" href="css/shelter.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="nav-left">
+      <img src="logo.png" class="app-logo">
+      <h1>ระบบนำทางศูนย์อพยพน้ำท่วม</h1>
+    </div>
+    <nav class="nav-right">
+      <a href="map.html">หน้าแรก</a>
+      <a href="shelter.html">ศูนย์อพยพ</a>
+      <a href="level.html">ระดับน้ำ</a>
+      <a href="register.html">ลงทะเบียน</a>
+      <a href="login.html">Admin</a>
+    </nav>
+  </header>
+
+  <div class="main-layout">
+
+    <!-- 🗺 แผนที่ซ้าย (Fix) -->
+    <div class="map-container">
+      <div id="map"></div>
+    </div>
+
+    <!-- 📋 ด้านขวา Scroll ได้ -->
+    <div class="shelter-section" id="shelterContainer">
+
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="js/shelter.js"></script>
+</body>
+</html>

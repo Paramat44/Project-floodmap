@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Admin Evacuees</title>
+<link rel="stylesheet" href="css/admin-evac.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+     <h3 id="adminName">ชื่อผู้ใช้</h3>
+    <ul>
+        <li id="menu-shelter" class="manage-shelter">จัดการศูนย์อพยพ</li>
+        <li id="menu-level" class="manage-level">จัดการระดับน้ำ</li>
+        <li id="menu-evac" class="active">จัดการผู้อพยพ</li>
+        <li id="menu-logout" class="logout">ออกจากระบบ</li>
+    </ul>
+</aside>
+
+<!-- Main -->
+<main class="admin-main">
+
+<h1>จัดการผู้อพยพ</h1>
+
+<button id="addBtn" class="btn-add">+ เพิ่มผู้อพยพ</button>
+
+<div class="table-card">
+<table>
+
+<thead>
+<tr>
+    <th>ชื่อ</th>
+    <th>อายุ</th>
+    <th>เพศ</th>
+    <th>โทรศัพท์</th>
+    <th>ศูนย์อพยพ</th>
+    <th>เวลา Checkin</th>
+    <th>จัดการ</th>
+</tr>
+</thead>
+
+<tbody id="evacTable"></tbody>
+
+</table>
+</div>
+
+</main>
+</div>
+
+
+<!-- Modal -->
+<div id="addModal" class="modal">
+<div class="modal-content">
+
+<h2 id="modalTitle">เพิ่มผู้อพยพ</h2>
+
+<form id="evacForm">
+
+<input type="hidden" id="editId">
+
+<div class="form-group">
+<label>ชื่อ</label>
+<input type="text" id="name" required>
+</div>
+
+<div class="form-group">
+<label>อายุ</label>
+<input type="number" id="age">
+</div>
+
+<div class="form-group">
+<label>เพศ</label>
+<input type="text" id="gender">
+</div>
+
+<div class="form-group">
+<label>โทรศัพท์</label>
+<input type="text" id="phone">
+</div>
+
+<div class="form-group">
+<label>ศูนย์อพยพ</label>
+<select id="shelter_id" required>
+    <option value="">-- เลือกศูนย์อพยพ --</option>
+</select>
+</div>
+
+<div class="form-buttons">
+<button type="submit" class="btn-save">บันทึก</button>
+<button type="button" onclick="closeModal()" class="btn-cancel">ยกเลิก</button>
+</div>
+
+</form>
+
+</div>
+</div>
+
+<script src="js/admin-evac.js"></script>
+
+</body>
+</html>

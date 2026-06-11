@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/admin-level.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+     <h3 id="adminName">ชื่อผู้ใช้</h3>
+    <ul>
+      <li id="menu-shelter" class="manage-shelter">จัดการศูนย์อพยพ</li>
+      <li id="menu-level" class="active">จัดการระดับน้ำ</li>
+      <li id="menu-evac" class="manage-evac">จัดการผู้อพยพ</li>
+      <li id="menu-logout" class="logout">ออกจากระบบ</li>
+    </ul>
+  </aside>
+
+  <!-- Main -->
+  <main class="admin-main">
+    <h1>จัดการระดับน้ำ</h1>
+
+    <button id="addBtn" class="btn-add">+ เพิ่มข้อมูลระดับน้ำ</button>
+    
+    <!-- ตาราง -->
+    <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>พื้นที่</th>
+          <th>ปริมาณน้ำ(cm)</th>
+          <th>ระดับน้ำ</th>
+          <th>จัดการ</th>
+        </tr>
+      </thead>
+      <tbody id="waterTable"></tbody>
+    </table>
+    </div>
+  </main>
+
+</div>
+
+<!-- Modal เพิ่มข้อมูล -->
+<div id="addModal" class="modal">
+  <div class="modal-content">
+    <h2 id="modalTitle">เพิ่มข้อมูลระดับน้ำ</h2>
+    <form id="addForm">
+    <input type="text" id="name" placeholder="พื้นที่"  required>
+    <input type="number" id="volumn" placeholder="ปริมาณน้ำ" required>
+    <div class="form-buttons">
+    <button type="submit" class="btn-save">บันทึก</button>
+    <button type="button" onclick="closeModal()" class="btn-cancel">ยกเลิก</button>
+    </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/admin-level.js"></script>
+</body>
+</html>

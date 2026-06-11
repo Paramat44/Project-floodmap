@@ -1,0 +1,232 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Prompt",sans-serif;
+}
+
+/* Background */
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#9cc9ff,#eaf4ff);
+}
+
+
+/* Header */
+
+.app-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 30px;
+
+  background:rgba(255,255,255,0.65);
+  backdrop-filter:blur(12px);
+
+  box-shadow:0 4px 10px rgba(0,0,0,0.05);
+}
+
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.app-logo{
+  height:46px;
+}
+
+.app-header h1{
+  font-size:20px;
+  font-weight:600;
+}
+
+
+/* Menu */
+
+.nav-right{
+  display:flex;
+  gap:30px;
+}
+
+.nav-right a{
+  text-decoration:none;
+  color:#333;
+  font-size:16px;
+  font-weight:500;
+  position:relative;
+  transition:0.25s;
+}
+
+.nav-right a:hover{
+  color:#2563eb;
+}
+
+.nav-right a::after{
+  content:"";
+  position:absolute;
+  width:0%;
+  height:2px;
+  background:#2563eb;
+  left:0;
+  bottom:-4px;
+  transition:0.3s;
+}
+
+.nav-right a:hover::after{
+  width:100%;
+}
+
+
+
+/* Container */
+
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:calc(100vh - 70px);
+}
+
+
+
+/* Card */
+
+.card{
+  width:600px;
+
+  background:rgba(255,255,255,0.95);
+
+  padding:35px;
+
+  border-radius:20px;
+
+  box-shadow:0 15px 40px rgba(0,0,0,0.12);
+
+  animation:fadeUp 0.6s ease;
+}
+
+.card h2{
+  text-align:center;
+  margin-bottom:25px;
+  font-weight:600;
+  color:#333;
+}
+
+
+
+/* Form */
+
+.form-group{
+  display:flex;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.form-group label{
+  width:130px;
+  font-size:14px;
+  color:#444;
+}
+
+.form-group input,
+.form-group select{
+
+  flex:1;
+
+  padding:10px 12px;
+
+  border-radius:10px;
+
+  border:1px solid #e3e7ee;
+
+  background:#f5f8fc;
+
+  transition:0.25s;
+}
+
+/* focus */
+
+.form-group input:focus,
+.form-group select:focus{
+
+  outline:none;
+
+  border-color:#3b82f6;
+
+  background:white;
+
+  box-shadow:0 0 0 3px rgba(59,130,246,0.15);
+}
+
+
+
+/* Buttons */
+
+.buttons{
+  text-align:center;
+  margin-top:25px;
+}
+
+button{
+
+  padding:10px 26px;
+
+  border:none;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  margin:0 10px;
+
+  color:white;
+
+  font-weight:600;
+
+  font-size:14px;
+
+  transition:0.25s;
+
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+}
+
+.btn-submit{
+  background:linear-gradient(90deg,#3b82f6,#2563eb);
+}
+
+.btn-cancel{
+  background:linear-gradient(90deg,#ff6b6b,#ff4d4d);
+}
+
+button:hover{
+
+  transform:translateY(-2px);
+
+  opacity:0.95;
+
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+button:active{
+  transform:scale(0.96);
+}
+
+
+
+/* Animation */
+
+@keyframes fadeUp{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}

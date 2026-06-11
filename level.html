@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<title>แสดงระดับน้ำตามพื้นที่</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<link rel="stylesheet" href="css/level.css"/>
+</head>
+
+<body>
+
+<!-- 🔷 Header -->
+<header class="app-header">
+  <div class="nav-left">
+    <img src="logo.png" alt="โลโก้ระบบ" class="app-logo">
+    <h1>ระบบนำทางศูนย์อพยพน้ำท่วม</h1>
+  </div>
+
+  <nav class="nav-right">
+    <a href="map.html">หน้าแรก</a>
+    <a href="shelter.html">ศูนย์อพยพ</a>
+    <a href="level.html">ระดับน้ำ</a>
+    <a href="register.html">ลงทะเบียน</a>
+    <a href="login.html">Admin</a>
+  </nav>
+</header>
+
+<!-- 🔷 Main Layout -->
+<div class="main-container">
+
+  <!-- ซ้าย : แผนที่ -->
+  <div class="map-section">
+    <div id="map"></div>
+  </div>
+
+  <!-- ขวา : ตาราง -->
+  <div class="table-section">
+    <h2>ตารางแสดงระดับน้ำ</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>วันที่</th>
+          <th>พื้นที่</th>
+          <th>เขต</th>
+          <th>ปริมาณระดับน้ำ (มม.)</th>
+          <th>ระดับน้ำ</th>
+        </tr>
+      </thead>
+      <tbody id="zoneTable">
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/@turf/turf/turf.min.js"></script>
+<script src="js/level.js"></script>
+</body>
+</html>

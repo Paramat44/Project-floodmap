@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>ระบบนำทางศูนย์อพยพน้ำท่วม</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Leaflet Routing Machine -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+  <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+  <link rel="stylesheet" href="css/map.css">
+
+</head>
+<body>
+
+  <!-- 🔷 ส่วนหัวเว็บ -->
+  <header class="app-header">
+    <div class="nav-left">
+    <img src="logo.png" alt="โลโก้ระบบ" class="app-logo">
+    <h1>ระบบนำทางศูนย์อพยพน้ำท่วม</h1>
+  </div>
+    <nav class="nav-right">
+    <a href="map.html">หน้าแรก</a>  
+    <a href="shelter.html">ศูนย์อพยพ</a>
+    <a href="level.html">ระดับน้ำ</a>
+    <a href="register.html">ลงทะเบียน</a>
+    <a href="login.html">Admin</a>
+  </nav>
+  </header>
+
+  
+  <!-- 🔷 ส่วนหลัก -->
+  <div id="container">
+    <div id="map"></div>
+    <div id="panel">
+      <h3>จุดเริ่มต้น</h3>
+
+      <button class="btn-gps" onclick="useMyLocation()">ใช้ตำแหน่งปัจจุบัน (GPS)</button>
+
+      <h3>เลือกจุดปลายทาง</h3>
+      <select id="endSelect">
+        <option value="">-- กรุณาเลือกจุดปลายทาง --</option>
+        
+        <optgroup label="ศูนย์อพยพแนะนำ" id="recommendedGroup"></optgroup>
+
+        <optgroup label="ศูนย์อพยพทั้งหมด" id="allSheltersGroup"></optgroup>
+
+      </select>
+
+      <h3>สถานะ</h3>
+      <div class="status" id="status">
+        จุดเริ่มต้น: ❌ ยังไม่เลือก<br>
+        จุดปลายทาง: ❌ ยังไม่เลือก
+      </div>
+
+      <button class="btn-primary" onclick="showRoute()">แสดงเส้นทาง</button>
+      <button class="btn-danger" onclick="clearRoutes()">ยกเลิกเส้นทาง</button>
+
+      <div class="distance" id="distance">
+        <strong>ระยะทาง</strong><br>
+        Route 1: - <br>
+        Route 2: -
+      </div>
+ 
+    </div>
+  </div>
+
+<!-- Overlay พื้นหลังมืด -->
+<div id="alertOverlay" class="overlay">
+  <div class="popup" id="popupBox">
+    <span class="closeBtn" onclick="closePopup()">✖</span>
+    <h2 id="alertTitle">แจ้งเตือน</h2>
+    <p id="alertMessage"></p>
+    <button onclick="closePopup()">ตกลง</button>
+  </div>
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

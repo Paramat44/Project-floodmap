@@ -1,0 +1,175 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #e9edf3;
+}
+
+.admin-layout {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #1f2d3d;
+  color: white;
+  padding: 30px 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.sidebar li:hover,
+.sidebar .active {
+  background: #2c3e50;
+}
+
+.sidebar .logout {
+  margin-top: 30px;
+  color: #ff6b6b;
+}
+
+.admin-main {
+  flex: 1;
+  padding: 40px;
+}
+
+.admin-main h1 {
+  margin-bottom: 20px;
+}
+
+.btn-add {
+  background: #5edc78;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.table-card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  margin-bottom: 40px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  /* background: white; */
+}
+
+th {
+  text-align: left;
+  padding: 15px;
+  background: #f0f3f8;
+  border-radius: 8px;
+}
+
+td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.btn-edit {
+  background: #4a6cf7;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.btn-delete {
+  background: #ff5e5e;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+/* Modal */
+.modal {
+  display: none; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: #f5f6fa;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  max-width: 700px;
+}
+
+.modal-content {
+  margin-bottom: 25px;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 18px;
+  border-radius: 15px;
+  border: none;
+  background: #e0e3ea;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+/* Form Buttons */
+.form-buttons {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.btn-save {
+  background: linear-gradient(to right, #2f55ff, #4a6cf7);
+  border: none;
+  padding: 14px 40px;
+  border-radius: 14px;
+  color: white;
+  font-size: 16px;
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+.btn-cancel {
+  background: #ff5e5e;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 14px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}

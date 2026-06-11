@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/admin-shelter.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3 id="adminName">ชื่อผู้ใช้</h3>
+    <ul>
+      <ul>
+        <li id="menu-shelter" class="active">จัดการศูนย์อพยพ</li>
+        <li id="menu-level" class="manage-level">จัดการระดับน้ำ</li>
+        <li id="menu-evac" class="manage-evac">จัดการผู้อพยพ</li>
+        <li id="menu-logout" class="logout">ออกจากระบบ</li>
+      </ul>
+    </ul>
+  </aside>
+
+  <!-- Main -->
+  <main class="admin-main">
+    <h1>จัดการศูนย์อพยพ</h1>
+
+    <button id="addBtn" class="btn-add">+ เพิ่มศูนย์อพยพ</button>
+    
+    <!-- ตาราง -->
+    <div class="table-card">
+    <table>
+      <thead>
+      <tr>
+        <th>ชื่อ</th>
+        <th>โซน</th>
+        <th>ความจุ</th>
+        <th>จำนวนปัจจุบัน</th>
+        <th>พิกัด (Lat, Lng)</th>
+        <th>สถานะ</th>
+        <th>จัดการ</th>
+      </tr>
+      </thead>
+      <tbody id="shelterTable"></tbody>
+    </table>
+    </div>
+  </main>
+
+</div>
+
+<!-- Modal เพิ่มข้อมูล -->
+<div id="addModal" class="modal">
+  <div class="modal-content">
+
+    <h2 id="modalTitle">เพิ่มศูนย์อพยพ</h2>
+
+    <form id="addForm">
+
+      <input type="hidden" id="editId">
+
+      <div class="form-group">
+      <label>ชื่อศูนย์อพยพ</label>
+      <input type="text" id="name" required>
+      </div>
+
+      <div class="form-group">
+      <label>โซน</label>
+      <input type="text" id="zone" required>
+      </div>
+
+      <div class="form-group">
+      <label>ความจุ</label>
+      <input type="number" id="capacity" required>
+      </div>
+
+      <!-- <div class="form-group">
+      <label>จำนวนปัจจุบัน</label>
+      <input type="number" id="current" required>
+      </div> -->
+
+      <div class="form-group">
+      <label>Latitude</label>
+      <input type="number" step="any" id="latitude" required>
+      </div>
+
+      <div class="form-group">
+      <label>Longitude</label>
+      <input type="number" step="any" id="longitude" required>
+      </div>
+
+      <div class="form-buttons">
+      <button type="submit" class="btn-save">บันทึก</button>
+      <button type="button" onclick="closeModal()" class="btn-cancel">ยกเลิก</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<script src="js/admin-shelter.js"></script>
+</body>
+</html>
